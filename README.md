@@ -1,19 +1,19 @@
-<<<<<<< HEAD
-# 🎬 CineBook – Theatre Ticket Booking Management System
+
+#  CineBook – Theatre Ticket Booking Management System
 
 CineBook is a web-based theatre ticket booking application developed using **Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
 
 It allows users to explore movies, select show dates and showtimes, choose seats, confirm bookings, and manage their reservations through a simple and responsive interface.
 
-## ✨ Features
+##  Features
 
-### 🎥 Movie Management
+###  Movie Management
 - Display available movies with poster images.
 - Search movies by name or genre.
 - Random movie display on the home page.
 - View movie showtimes based on the selected date.
 
-### 🎟️ Ticket Booking
+###  Ticket Booking
 - Select a movie, date, and showtime.
 - Interactive theatre seat selection.
 - 120 seats arranged in 10 rows (A–J).
@@ -21,21 +21,21 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Temporary seat holding to prevent duplicate selection.
 - Booking confirmation with customer details.
 
-### 💺 Seat Pricing
+###  Seat Pricing
 
 | Seat Category | Rows | Price |
 |---|---|---:|
 | Gold | A, B, C | ₹250 |
 | Silver | D–J | ₹150 |
 
-### 📋 Booking Management
+###  Booking Management
 - View booking history.
 - View actual booked seat numbers.
 - Edit customer details.
 - Cancel bookings.
 - Release cancelled seats for future bookings.
 
-### 📊 Reports
+###  Reports
 - Overall booking report.
 - Movie-wise booking report.
 - Date-wise booking report.
@@ -43,7 +43,7 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Showtime-wise booking report.
 - Booking count, total seats, and revenue statistics.
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 ### Frontend
 - HTML5
@@ -69,7 +69,7 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Visual Studio Code
 - Git and GitHub
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 The application follows a four-layer backend architecture:
 
@@ -78,7 +78,7 @@ The application follows a four-layer backend architecture:
 3. **Repository Layer** – Communicates with the database using Spring Data JPA.
 4. **Entity Layer** – Represents database tables.
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 theatre-booking-system/
@@ -110,7 +110,7 @@ theatre-booking-system/
 └── README.md
 ```
 
-## 🗄️ Database Configuration
+##  Database Configuration
 
 ### 1. Create the Database
 
@@ -169,7 +169,7 @@ CineBook includes a daily showtime scheduler that:
 
 The scheduler runs when the application starts and automatically checks the schedule every day at midnight (Asia/Kolkata).
 
-## 🚀 How to Run the Project
+##  How to Run the Project
 
 ### Prerequisites
 - Java 21
@@ -190,7 +190,7 @@ The scheduler runs when the application starts and automatically checks the sche
 
    **http://localhost:8080/**
 
-## 🔗 REST API Documentation
+##  REST API Documentation
 
 **Base URL:**
 
@@ -220,7 +220,7 @@ Additional APIs are available for:
 
 For complete endpoint details, request formats, response examples, and error codes, refer to **[API_DOCUMENTATION.md](API_DOCUMENTATION.md)**.
 
-## ✅ Validation and Error Handling
+##  Validation and Error Handling
 
 - Customer name validation.
 - Positive seat count validation.
@@ -237,7 +237,7 @@ For complete endpoint details, request formats, response examples, and error cod
 | 400 | Invalid request or validation failure |
 | 404 | Requested resource not found |
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - Online payment integration.
 - User authentication and authorization.
@@ -245,7 +245,7 @@ For complete endpoint details, request formats, response examples, and error cod
 - Admin dashboard.
 - Cloud deployment.
 
-## 👨‍💻 Developer
+##  Developer
 
 **Ashik**
 
@@ -254,7 +254,7 @@ Alva's Institute of Engineering and Technology
 
 ---
 
-⭐ If you like this project, consider giving it a star on GitHub!
+ If you like this project, consider giving it a star on GitHub!
 =======
 # Theater_booking_system
 
@@ -271,4 +271,4 @@ Booking History : https://github.com/ASHIK-k123/Theater_booking_system/blob/main
 Booking Edit/Update : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingedit.png
 
 Report Generation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png
->>>>>>> origin/main
+
