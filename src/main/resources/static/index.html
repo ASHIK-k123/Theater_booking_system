@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="#f5f7ff" name="theme-color">
+    <title>CineBook — Movie Tickets</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <a aria-label="CineBook home" class="brand" href="#">
+                <span class="brand-icon">C</span>
+                <span>CINE<span>BOOK</span></span>
+            </a>
+
+            <div class="side-label">MENU</div>
+
+            <nav aria-label="Main navigation" class="side-nav">
+
+                <button class="side-link active" data-page="booking-page" type="button">
+                    <span class="nav-icon">▦</span>
+                    <span>Book tickets</span>
+                </button>
+
+                <button class="side-link" data-page="history-page" type="button">
+                    <span class="nav-icon">▤</span>
+                    <span>Booking history</span>
+                    <span class="nav-count" id="history-count">0</span>
+                </button>
+
+                <button class="side-link" data-page="reports-page" type="button">
+                    <span class="nav-icon">▥</span>
+                    <span>Reports</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="profile-mini">
+                    <div class="avatar">C</div>
+                    <div>
+                        <strong>CineBook</strong>
+                        <small>Ticket desk</small>
+                    </div>
+                    <span class="online-dot"></span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="top-eyebrow">YOUR PERSONAL CINEMA DESK</div>
+                    <h1 id="page-heading">Find your next movie.</h1>
+                </div>
+
+                <div class="top-actions">
+                    <span class="today-chip">
+                        <span class="live-dot"></span>
+                        Booking open
+                    </span>
+                    <div class="top-avatar">C</div>
+                </div>
+
+            </header>
+
+            <!-- BOOKING PAGE -->
+
+            <section class="page active" id="booking-page">
+
+                <div class="stepper glass" id="stepper">
+
+                    <div class="step active" data-step-indicator="1">
+                        <span>01</span>
+                        <div>
+                            <strong>Movies</strong>
+                            <small>Explore movies</small>
+                        </div>
+                    </div>
+
+                    <i></i>
+
+                    <div class="step" data-step-indicator="2">
+                        <span>02</span>
+                        <div>
+                            <strong>Movie details</strong>
+                            <small>Choose date &amp; show</small>
+                        </div>
+                    </div>
+
+                    <i></i>
+
+                    <div class="step" data-step-indicator="3">
+                        <span>03</span>
+                        <div>
+                            <strong>Your seats</strong>
+                            <small>Pick your spots</small>
+                        </div>
+                    </div>
+
+                    <i></i>
+
+                    <div class="step" data-step-indicator="4">
+                        <span>04</span>
+                        <div>
+                            <strong>Confirmation</strong>
+                            <small>You're all set</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- STEP 1: MOVIE SELECTION -->
+
+                <section class="flow-panel glass flow-stage active" id="stage-1">
+
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">STEP 01 · NOW SHOWING</span>
+                            <h2>Explore movies</h2>
+                            <p>Choose a movie to view available dates and showtimes.</p>
+                        </div>
+
+                        <span class="soft-pill" id="movie-count">Loading movies</span>
+                    </div>
+
+                    <div class="movie-search-wrap">
+                        <label class="movie-search-label" for="movie-search">Find a movie</label>
+                        <input
+                            autocomplete="off"
+                            class="movie-search"
+                            id="movie-search"
+                            placeholder="Search movies by name or genre..."
+                            type="search">
+                    </div>
+
+                    <div class="movie-grid" id="movie-grid">
+                        <div class="empty-state">Please select a show date first.</div>
+                    </div>
+
+                    <div class="inline-error" id="movie-error" role="alert"></div>
+
+                    <div class="stage-actions">
+                        <span class="helper-text">
+                            Ticket prices: <b>Gold ₹250</b> · <b>Silver ₹150</b>
+                        </span>
+                    </div>
+
+                </section>
+
+                <!-- STEP 2: BOOKING DETAILS -->
+
+                <section class="flow-panel glass flow-stage" id="stage-2">
+
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">STEP 02 · BOOKING DETAILS</span>
+                            <h2>Choose your show</h2>
+                            <p>Select the date, showtime and enter the booking name.</p>
+                        </div>
+
+                        <span class="soft-pill">Almost there</span>
+                    </div>
+
+                    <div class="selection-fields">
+
+                        <label class="control">
+                            <span>Select show date</span>
+                            <input id="showDate" required type="date">
+                        </label>
+
+                        <label class="control">
+                            <span>Select showtime</span>
+                            <select disabled id="showTime" required>
+                                <option value="">Select a movie first</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="details-layout">
+
+                        <div>
+
+                            <label class="control">
+                                <span>Customer name</span>
+                                <input
+                                    autocomplete="name"
+                                    id="customerName"
+                                    maxlength="100"
+                                    placeholder="Enter your full name"
+                                    required
+                                    type="text">
+                            </label>
+
+                            <div class="inline-error" id="movie-error-details" role="alert"></div>
+
+                            <div class="stage-actions">
+                                <button class="btn btn-quiet" data-back="1" type="button">
+                                    ← Back
+                                </button>
+
+                                <button class="btn btn-primary" id="to-seats" type="button">
+                                    Continue to seat selection <span>→</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <aside class="order-card">
+
+                            <span class="eyebrow">YOUR ORDER</span>
+
+                            <div class="order-movie">
+                                <img alt="Selected movie poster" id="summary-poster" src="">
+                                <div>
+                                    <strong id="summary-movie">Choose a movie</strong>
+                                    <small id="summary-genre">Movie screening</small>
+                                </div>
+                            </div>
+
+                            <div class="order-line">
+                                <span>Date</span>
+                                <b id="summary-date">—</b>
+                            </div>
+
+                            <div class="order-line">
+                                <span>Showtime</span>
+                                <b id="summary-time">—</b>
+                            </div>
+
+                            <div class="order-line">
+                                <span>Seats</span>
+                                <b id="summary-seats">—</b>
+                            </div>
+
+                            <div class="order-line">
+                                <span>Tickets</span>
+                                <b id="summary-count">0</b>
+                            </div>
+
+                            <div class="order-total">
+                                <span>Total amount</span>
+                                <strong id="summary-total">₹0</strong>
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </section>
+
+                <!-- STEP 3: SEAT SELECTION -->
+
+                <section class="flow-panel glass flow-stage" id="stage-3">
+
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">STEP 03 · YOUR VIEW</span>
+                            <h2>Select your seats</h2>
+                            <p>Choose the seats you want for this show.</p>
+                        </div>
+
+                        <span class="soft-pill" id="seat-selected-label">0 seats selected</span>
+                    </div>
+
+                    <div class="screen-area">
+                        <div class="screen-glow"></div>
+                        <div class="screen-bar"></div>
+                        <span>SCREEN THIS WAY</span>
+                    </div>
+
+                    <div aria-label="Seat selection" class="seat-map" id="seat-map"></div>
+
+                    <div class="seat-legend">
+                        <span><i class="legend gold"></i>Gold Class · ₹250</span>
+                        <span><i class="legend silver"></i>Silver Class · ₹150</span>
+                        <span><i class="legend chosen"></i>Selected</span>
+                        <span><i class="legend unavailable"></i>Booked</span>
+                    </div>
+
+                    <div class="seat-summary">
+
+                        <div>
+                            <small>Selected seats</small>
+                            <strong id="seat-list">None yet</strong>
+                        </div>
+
+                        <div>
+                            <small>Total amount</small>
+                            <strong class="price" id="seat-total">₹0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="inline-error" id="seat-error" role="alert"></div>
+
+                    <div class="stage-actions">
+
+                        <button class="btn btn-quiet" data-back="2" type="button">
+                            ← Back
+                        </button>
+
+                        <button class="btn btn-primary" id="confirm-booking" type="button">
+                            Confirm booking <span>→</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- STEP 4: CONFIRMATION -->
+
+                <section class="flow-panel glass flow-stage confirmation-stage" id="stage-4">
+
+                    <div class="success-mark">✓</div>
+
+                    <span class="eyebrow">BOOKING CONFIRMED</span>
+
+                    <h2>Your movie moment is booked!</h2>
+
+                    <p class="confirmation-copy">
+                        Your ticket details are ready. Have a wonderful show.
+                    </p>
+
+                    <div class="ticket-confirmation" id="confirmation-ticket">
+
+                        <div class="ticket-confirm-top">
+                            <span>CINEBOOK · ADMIT ONE</span>
+                            <span class="ticket-status">CONFIRMED</span>
+                        </div>
+
+                        <div class="ticket-confirm-body">
+
+                            <img alt="Movie poster" id="confirm-poster" src="">
+
+                            <div>
+                                <small>BOOKING ID</small>
+                                <strong id="confirm-id">—</strong>
+                                <h3 id="confirm-movie">Movie</h3>
+                                <p id="confirm-customer">Customer</p>
+                                <p id="confirm-show">Date · Time</p>
+                                <p id="confirm-seats">0 tickets</p>
+                            </div>
+
+                        </div>
+
+                        <div class="ticket-confirm-bottom">
+                            <span>TOTAL PAID / DUE</span>
+                            <strong id="confirm-total">₹0</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary home-btn" id="back-home" type="button">
+                        Back to home <span>⌂</span>
+                    </button>
+
+                </section>
+
+            </section>
+
+            <!-- BOOKING HISTORY PAGE -->
+
+            <section class="page" id="history-page">
+
+                <div class="history-intro glass">
+
+                    <div>
+                        <span class="eyebrow">YOUR TICKET COLLECTION</span>
+                        <h2>Booking history</h2>
+                        <p>All your reservations in one place. You can edit or cancel a booking.</p>
+                    </div>
+
+                    <div class="history-icon">▤</div>
+
+                </div>
+
+                <div class="history-toolbar">
+
+                    <div>
+                        <h3>Your bookings</h3>
+                        <p id="history-subtitle">Loading reservations…</p>
+                    </div>
+
+                    <button class="btn btn-secondary" id="refresh-bookings" type="button">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <!-- BOOKING HISTORY SEARCH -->
+
+                <div class="movie-search-wrap history-search-wrap">
+
+                    <label class="movie-search-label" for="history-search">
+                        Find a booking
+                    </label>
+
+                    <input
+                        type="search"
+                        id="history-search"
+                        class="movie-search"
+                        placeholder="Search by movie name or customer name..."
+                        autocomplete="off"
+                        aria-label="Search bookings by movie name or customer name">
+
+                </div>
+
+                <!-- BOOKING CARDS -->
+
+                <div class="bookings-grid" id="bookings-list">
+                    <div class="loading-card">Loading bookings…</div>
+                </div>
+
+            </section>
+
+            <!-- REPORTS PAGE -->
+
+            <section class="page" id="reports-page">
+
+                <div class="history-intro glass">
+
+                    <div>
+                        <span class="eyebrow">CINEBOOK ANALYTICS</span>
+                        <h2>Reports &amp; Insights</h2>
+                        <p>Analyze bookings, ticket sales and revenue.</p>
+                    </div>
+
+                    <div class="history-icon">▥</div>
+
+                </div>
+
+                <div class="report-tabs">
+
+                    <button class="report-tab active" data-report-type="overall" type="button">
+                        Overall
+                    </button>
+
+                    <button class="report-tab" data-report-type="movie" type="button">
+                        By Movie
+                    </button>
+
+                    <button class="report-tab" data-report-type="date" type="button">
+                        By Date
+                    </button>
+
+                    <button class="report-tab" data-report-type="customer" type="button">
+                        By Customer
+                    </button>
+
+                    <button class="report-tab" data-report-type="time" type="button">
+                        By Time
+                    </button>
+
+                </div>
+
+                <div class="flow-panel glass report-filter-panel">
+
+                    <div class="section-head">
+
+                        <div>
+                            <span class="eyebrow">REPORT FILTERS</span>
+                            <h2 id="report-filter-heading">Overall Report</h2>
+                            <p id="report-filter-description">Complete booking statistics.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="report-filters">
+
+                        <label class="control" hidden id="report-movie-filter">
+                            <span>Select movie</span>
+                            <select id="report-movie">
+                                <option value="">All movies</option>
+                            </select>
+                        </label>
+
+                        <label class="control" hidden id="report-date-filter">
+                            <span>Select date</span>
+                            <input id="report-date" type="date">
+                        </label>
+
+                        <label class="control" hidden id="report-customer-filter">
+                            <span>Enter customer name</span>
+                            <input
+                                id="report-customer"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Search by customer name">
+                        </label>
+
+                        <label class="control" hidden id="report-time-filter">
+                            <span>Select showtime</span>
+                            <select id="report-time">
+                                <option value="">All showtimes</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="stage-actions">
+
+                        <span class="helper-text" id="report-filter-status">
+                            Showing all booking records
+                        </span>
+
+                        <button class="btn btn-primary" id="generate-report" type="button">
+                            Generate report →
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="report-summary">
+
+                    <div class="report-stat glass">
+                        <span>Total bookings</span>
+                        <strong id="report-bookings">0</strong>
+                    </div>
+
+                    <div class="report-stat glass">
+                        <span>Seats booked</span>
+                        <strong id="report-seats">0</strong>
+                    </div>
+
+                    <div class="report-stat glass">
+                        <span>Total revenue</span>
+                        <strong id="report-revenue">₹0</strong>
+                    </div>
+
+                    <div class="report-stat glass">
+                        <span>Movies booked</span>
+                        <strong id="report-movies">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="flow-panel glass report-results">
+
+                    <div class="history-toolbar">
+
+                        <div>
+                            <h3 id="report-result-title">All Booking Records</h3>
+                            <p id="report-result-count">0 records found</p>
+                        </div>
+
+                        <button class="btn btn-secondary" id="refresh-report" type="button">
+                            ↻ Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="report-table-wrap">
+
+                        <table class="report-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Movie</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Seats</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="report-table-body">
+                                <tr>
+                                    <td colspan="7">Generate a report to view records.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer>
+                <span class="footer-brand">CINEBOOK</span>
+                <span>Made for movie lovers · Powered by Spring Boot &amp; MySQL</span>
+                <span>© 2026 CineBook</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- EDIT BOOKING MODAL -->
+
+    <div aria-hidden="true" class="modal-backdrop" id="edit-modal">
+
+        <div aria-labelledby="edit-title" aria-modal="true" class="edit-modal glass" role="dialog">
+
+            <div class="modal-head">
+
+                <div>
+                    <span class="eyebrow">UPDATE RESERVATION</span>
+                    <h2 id="edit-title">Edit customer name</h2>
+                </div>
+
+                <button aria-label="Close" class="icon-button" id="close-edit" type="button">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="edit-form">
+
+                <input id="edit-id" type="hidden">
+
+                <label class="control">
+                    <span>Customer name</span>
+                    <input
+                        id="edit-customer"
+                        maxlength="100"
+                        placeholder="Enter customer name"
+                        required
+                        type="text">
+                </label>
+
+                <div class="control">
+                    <span>Movie</span>
+                    <input id="edit-movie" readonly type="text">
+                </div>
+
+                <div class="modal-row">
+
+                    <label class="control">
+                        <span>Show date</span>
+                        <input id="edit-date" readonly type="text">
+                    </label>
+
+                    <label class="control">
+                        <span>Showtime</span>
+                        <input id="edit-time" readonly type="text">
+                    </label>
+
+                </div>
+
+                <div class="control">
+                    <span>Number of seats</span>
+                    <input id="edit-seats" readonly type="number">
+                </div>
+
+                <p class="modal-hint">
+                    Only the customer name can be updated.
+                    Movie, show date, showtime, seats and total amount cannot be changed.
+                </p>
+
+                <div class="inline-error" id="edit-error" role="alert"></div>
+
+                <div class="stage-actions">
+
+                    <button class="btn btn-quiet" id="cancel-edit" type="button">
+                        Cancel
+                    </button>
+
+                    <button class="btn btn-primary" id="save-edit" type="submit">
+                        Save changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js" defer></script>
+
+</body>
+</html>
