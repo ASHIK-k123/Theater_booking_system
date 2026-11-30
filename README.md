@@ -258,11 +258,11 @@ Alva's Institute of Engineering and Technology
 =======
 # Theater_booking_system
 
-Booking Home Screen : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Homescreen.png
+Booking Home Screen : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Home.png
+
+Details Form : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Detailsform.png
 
 Seat Selection : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatselection.png
-
-Ticket Confirmation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Confirmation.png
 
 Ticket Generation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Ticketgenration.png
 
