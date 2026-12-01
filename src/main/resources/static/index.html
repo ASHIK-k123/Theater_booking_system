@@ -206,16 +206,18 @@
 
                         <div>
 
-                            <label class="control">
-                                <span>Customer name</span>
-                                <input
-                                    autocomplete="name"
-                                    id="customerName"
-                                    maxlength="100"
-                                    placeholder="Enter your full name"
-                                    required
-                                    type="text">
-                            </label>
+							<label class="control">
+							    <span>Customer name</span>
+							    <input
+							        autocomplete="name"
+							        id="customerName"
+							        maxlength="100"
+							        placeholder="Enter your full name"
+							        pattern="[A-Za-z]+(?:[ ][A-Za-z]+)*"
+							        title="Name must contain only alphabets and spaces"
+							        required
+							        type="text">
+							</label>
 
                             <div class="inline-error" id="movie-error-details" role="alert"></div>
 

@@ -15,6 +15,10 @@ public class TheatreBookingDTO {
 
     @NotBlank(message = "Customer name is required")
     @Size(max = 100, message = "Customer name cannot exceed 100 characters")
+    @Pattern(
+        regexp = "^[A-Za-z]+(?:[ ][A-Za-z]+)*$",
+        message = "Customer name must contain only alphabets and spaces"
+    )
     private String customerName;
 
     @NotBlank(message = "Movie name is required")
@@ -30,6 +34,7 @@ public class TheatreBookingDTO {
         message = "Show time must be in HH:mm format"
     )
     private String showTime;
+    
 
     @NotNull(message = "Number of seats is required")
     @Min(value = 1, message = "At least one seat must be booked")

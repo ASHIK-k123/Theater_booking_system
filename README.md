@@ -1,19 +1,18 @@
-
-#  CineBook – Theatre Ticket Booking Management System
+# CineBook – Theatre Ticket Booking Management System
 
 CineBook is a web-based theatre ticket booking application developed using **Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
 
 It allows users to explore movies, select show dates and showtimes, choose seats, confirm bookings, and manage their reservations through a simple and responsive interface.
 
-##  Features
+## Features
 
-###  Movie Management
+### Movie Management
 - Display available movies with poster images.
 - Search movies by name or genre.
 - Random movie display on the home page.
 - View movie showtimes based on the selected date.
 
-###  Ticket Booking
+### Ticket Booking
 - Select a movie, date, and showtime.
 - Interactive theatre seat selection.
 - 120 seats arranged in 10 rows (A–J).
@@ -21,21 +20,21 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Temporary seat holding to prevent duplicate selection.
 - Booking confirmation with customer details.
 
-###  Seat Pricing
+### Seat Pricing
 
 | Seat Category | Rows | Price |
 |---|---|---:|
 | Gold | A, B, C | ₹250 |
 | Silver | D–J | ₹150 |
 
-###  Booking Management
+### Booking Management
 - View booking history.
 - View actual booked seat numbers.
 - Edit customer details.
 - Cancel bookings.
 - Release cancelled seats for future bookings.
 
-###  Reports
+### Reports
 - Overall booking report.
 - Movie-wise booking report.
 - Date-wise booking report.
@@ -43,7 +42,7 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Showtime-wise booking report.
 - Booking count, total seats, and revenue statistics.
 
-##  Technologies Used
+## Technologies Used
 
 ### Frontend
 - HTML5
@@ -69,7 +68,7 @@ It allows users to explore movies, select show dates and showtimes, choose seats
 - Visual Studio Code
 - Git and GitHub
 
-##  Project Architecture
+## Project Architecture
 
 The application follows a four-layer backend architecture:
 
@@ -78,7 +77,7 @@ The application follows a four-layer backend architecture:
 3. **Repository Layer** – Communicates with the database using Spring Data JPA.
 4. **Entity Layer** – Represents database tables.
 
-##  Project Structure
+## Project Structure
 
 ```text
 theatre-booking-system/
@@ -110,7 +109,7 @@ theatre-booking-system/
 └── README.md
 ```
 
-##  Database Configuration
+## Database Configuration
 
 ### 1. Create the Database
 
@@ -130,13 +129,19 @@ Configure the database connection using environment variables:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/theatre_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+
 spring.datasource.username=${DB_USERNAME:root}
+
 spring.datasource.password=${DB_PASSWORD}
+
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
 spring.jpa.hibernate.ddl-auto=update
+
 spring.jpa.show-sql=true
+
 spring.jpa.properties.hibernate.format_sql=true
+
 spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 ```
 
@@ -169,7 +174,7 @@ CineBook includes a daily showtime scheduler that:
 
 The scheduler runs when the application starts and automatically checks the schedule every day at midnight (Asia/Kolkata).
 
-##  How to Run the Project
+## How to Run the Project
 
 ### Prerequisites
 - Java 21
@@ -178,7 +183,6 @@ The scheduler runs when the application starts and automatically checks the sche
 - Maven
 
 ### Steps
-
 1. Clone or download the project.
 2. Open the project in Spring Tool Suite.
 3. Create the `theatre_db` database in MySQL.
@@ -190,7 +194,7 @@ The scheduler runs when the application starts and automatically checks the sche
 
    **http://localhost:8080/**
 
-##  REST API Documentation
+## REST API Documentation
 
 **Base URL:**
 
@@ -220,7 +224,7 @@ Additional APIs are available for:
 
 For complete endpoint details, request formats, response examples, and error codes, refer to **[API_DOCUMENTATION.md](API_DOCUMENTATION.md)**.
 
-##  Validation and Error Handling
+## Validation and Error Handling
 
 - Customer name validation.
 - Positive seat count validation.
@@ -237,7 +241,7 @@ For complete endpoint details, request formats, response examples, and error cod
 | 400 | Invalid request or validation failure |
 | 404 | Requested resource not found |
 
-##  Future Enhancements
+## Future Enhancements
 
 - Online payment integration.
 - User authentication and authorization.
@@ -245,87 +249,100 @@ For complete endpoint details, request formats, response examples, and error cod
 - Admin dashboard.
 - Cloud deployment.
 
-##  Developer
+## Developer
 
 **Ashik**
 
-Engineering Student  
+Engineering Student
+
 Alva's Institute of Engineering and Technology
 
 ---
 
- If you like this project, consider giving it a star on GitHub!
-=======
-# Theater_booking_system
+## Theater_booking_system
 
-Booking Home Screen : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Home.png
+### Booking Screenshots
 
-Details Form : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Detailsform.png
+Booking Home Screen: [Home.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Home.png)
 
-Seat Selection : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatselection.png
+Details Form: [Detailsform.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Detailsform.png)
 
-Ticket Generation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Ticketgenration.png
+Seat Selection: [Seatselection.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatselection.png)
 
-Booking History : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookinghistory.png
+Ticket Generation: [Ticketgenration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Ticketgenration.png)
 
-Booking Edit/Update : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingedit.png
+Booking History: [Bookinghistory.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookinghistory.png)
 
-Report Generation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png
+Booking Edit/Update: [Bookingedit.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingedit.png)
 
-Database Tables
+Report Generation: [ReportGeneration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png)
 
-Bookings Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingstable.png
+### Database Tables
 
-Movie Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Moviestable.png
+Bookings Table: [Bookingstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingstable.png)
 
-Seat Show Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatshowtable.png
+Movie Table: [Moviestable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Moviestable.png)
 
-Show Time Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Showtimetable.png
+Seat Show Table: [Seatshowtable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatshowtable.png)
 
-Theater Seat table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png
+Show Time Table: [Showtimetable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Showtimetable.png)
 
+Theater Seat Table: [Theaterseatstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png)
 
-##  Project Screenshots
+## Project Screenshots
 
-###  Booking Process
+### Booking Process
 
 #### 1. Booking Home Screen
+
 ![Booking Home Screen](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Home.png)
 
 #### 2. Details Form
+
 ![Details Form](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Detailsform.png)
 
 #### 3. Seat Selection
+
 ![Seat Selection](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Seatselection.png)
 
 #### 4. Ticket Generation
+
 ![Ticket Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Ticketgenration.png)
 
 #### 5. Booking History
+
 ![Booking History](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookinghistory.png)
 
 #### 6. Booking Edit / Update
+
 ![Booking Edit](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingedit.png)
 
 #### 7. Report Generation
-![Report Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/ReportGeneration.png)
 
+![Report Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/ReportGeneration.png)
 
 ### Database Screenshots
 
 #### 1. Bookings Table
+
 ![Bookings Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingstable.png)
 
 #### 2. Movie Table
+
 ![Movie Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Moviestable.png)
 
 #### 3. Seat Show Table
+
 ![Seat Show Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Seatshowtable.png)
 
 #### 4. Showtime Table
+
 ![Showtime Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Showtimetable.png)
 
 #### 5. Theatre Seats Table
+
 ![Theatre Seats Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Theaterseatstable.png)
 
+---
 
+If you like this project, consider giving it a star on GitHub!
