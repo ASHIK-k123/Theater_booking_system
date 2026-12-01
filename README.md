@@ -272,3 +272,14 @@ Booking Edit/Update : https://github.com/ASHIK-k123/Theater_booking_system/blob/
 
 Report Generation : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png
 
+Database Tables
+
+Bookings Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingstable.png
+
+Movie Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Moviestable.png
+
+Seat Show Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatshowtable.png
+
+Show Time Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Showtimetable.png
+
+Theater Seat table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png
