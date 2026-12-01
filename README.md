@@ -285,3 +285,47 @@ Show Time Table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main
 Theater Seat table : https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png
 
 
+##  Project Screenshots
+
+###  Booking Process
+
+#### 1. Booking Home Screen
+![Booking Home Screen](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Home.png)
+
+#### 2. Details Form
+![Details Form](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Detailsform.png)
+
+#### 3. Seat Selection
+![Seat Selection](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Seatselection.png)
+
+#### 4. Ticket Generation
+![Ticket Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Ticketgenration.png)
+
+#### 5. Booking History
+![Booking History](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookinghistory.png)
+
+#### 6. Booking Edit / Update
+![Booking Edit](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingedit.png)
+
+#### 7. Report Generation
+![Report Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/ReportGeneration.png)
+
+
+### Database Screenshots
+
+#### 1. Bookings Table
+![Bookings Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingstable.png)
+
+#### 2. Movie Table
+![Movie Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Moviestable.png)
+
+#### 3. Seat Show Table
+![Seat Show Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Seatshowtable.png)
+
+#### 4. Showtime Table
+![Showtime Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Showtimetable.png)
+
+#### 5. Theatre Seats Table
+![Theatre Seats Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Theaterseatstable.png)
+
+
