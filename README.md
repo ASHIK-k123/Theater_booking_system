@@ -263,33 +263,6 @@ Alva's Institute of Engineering and Technology
 
 ## Theater_booking_system
 
-### Booking Screenshots
-
-Booking Home Screen: [Home.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Home.png)
-
-Details Form: [Detailsform.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Detailsform.png)
-
-Seat Selection: [Seatselection.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatselection.png)
-
-Ticket Generation: [Ticketgenration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Ticketgenration.png)
-
-Booking History: [Bookinghistory.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookinghistory.png)
-
-Booking Edit/Update: [Bookingedit.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingedit.png)
-
-Report Generation: [ReportGeneration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png)
-
-### Database Tables
-
-Bookings Table: [Bookingstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingstable.png)
-
-Movie Table: [Moviestable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Moviestable.png)
-
-Seat Show Table: [Seatshowtable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatshowtable.png)
-
-Show Time Table: [Showtimetable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Showtimetable.png)
-
-Theater Seat Table: [Theaterseatstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png)
 
 ## Project Screenshots
 
