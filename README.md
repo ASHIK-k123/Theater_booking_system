@@ -251,18 +251,7 @@ For complete endpoint details, request formats, response examples, and error cod
 - Admin dashboard.
 - Cloud deployment.
 
-## Developer
-
-**Ashik**
-
-Engineering Student
-
-Alva's Institute of Engineering and Technology
-
 ---
-
-## Theater_booking_system
-
 
 ## Project Screenshots
 
@@ -319,5 +308,14 @@ Alva's Institute of Engineering and Technology
 ![Theatre Seats Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Theaterseatstable.png)
 
 ---
+
+## Developer
+
+**Ashik**
+
+Engineering Student
+
+Alva's Institute of Engineering and Technology
+
 
 If you like this project, consider giving it a star on GitHub!
