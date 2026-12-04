@@ -309,6 +309,33 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
+## API Endpoint Screenshots
+
+### Endpoint 1
+![Endpoint 1](Endpoint1.png)
+
+### Endpoint 2
+![Endpoint 2](Endpoint2.png)
+
+### Endpoint 3
+![Endpoint 3](Endpoint3.png)
+
+### Endpoint 4
+![Endpoint 4](Endpoint4.png)
+
+### Endpoint 5
+![Endpoint 5](Endpoint5.png)
+
+### Endpoint 6
+![Endpoint 6](Endpoint6.png)
+
+### Endpoint 7
+![Endpoint 7](Endpoint7.png)
+
+### Endpoint 8
+![Endpoint 8](Endpoint8.png)
+
+
 ## Developer
 
 **Ashik**
