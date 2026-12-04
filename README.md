@@ -4,6 +4,8 @@ CineBook is a web-based theatre ticket booking application developed using **Spr
 
 It allows users to explore movies, select show dates and showtimes, choose seats, confirm bookings, and manage their reservations through a simple and responsive interface.
 
+Website Live : https://theaterbookingsystem-production.up.railway.app/
+
 ## Features
 
 ### Movie Management
@@ -249,45 +251,7 @@ For complete endpoint details, request formats, response examples, and error cod
 - Admin dashboard.
 - Cloud deployment.
 
-## Developer
-
-**Ashik**
-
-Engineering Student
-
-Alva's Institute of Engineering and Technology
-
 ---
-
-## Theater_booking_system
-
-### Booking Screenshots
-
-Booking Home Screen: [Home.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Home.png)
-
-Details Form: [Detailsform.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Detailsform.png)
-
-Seat Selection: [Seatselection.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatselection.png)
-
-Ticket Generation: [Ticketgenration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Ticketgenration.png)
-
-Booking History: [Bookinghistory.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookinghistory.png)
-
-Booking Edit/Update: [Bookingedit.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingedit.png)
-
-Report Generation: [ReportGeneration.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/ReportGeneration.png)
-
-### Database Tables
-
-Bookings Table: [Bookingstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Bookingstable.png)
-
-Movie Table: [Moviestable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Moviestable.png)
-
-Seat Show Table: [Seatshowtable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Seatshowtable.png)
-
-Show Time Table: [Showtimetable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Showtimetable.png)
-
-Theater Seat Table: [Theaterseatstable.png](https://github.com/ASHIK-k123/Theater_booking_system/blob/main/Theaterseatstable.png)
 
 ## Project Screenshots
 
@@ -344,5 +308,41 @@ Theater Seat Table: [Theaterseatstable.png](https://github.com/ASHIK-k123/Theate
 ![Theatre Seats Table](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Theaterseatstable.png)
 
 ---
+
+## API Endpoint Screenshots
+
+### Endpoint 1
+![Endpoint 1](Endpoint1.png)
+
+### Endpoint 2
+![Endpoint 2](Endpoint2.png)
+
+### Endpoint 3
+![Endpoint 3](Endpoint3.png)
+
+### Endpoint 4
+![Endpoint 4](Endpoint4.png)
+
+### Endpoint 5
+![Endpoint 5](Endpoint5.png)
+
+### Endpoint 6
+![Endpoint 6](Endpoint6.png)
+
+### Endpoint 7
+![Endpoint 7](Endpoint7.png)
+
+### Endpoint 8
+![Endpoint 8](Endpoint8.png)
+
+
+## Developer
+
+**Ashik**
+
+Engineering Student
+
+Alva's Institute of Engineering and Technology
+
 
 If you like this project, consider giving it a star on GitHub!
