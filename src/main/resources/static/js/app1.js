@@ -1631,6 +1631,7 @@ function openEdit(booking) {
     $("edit-modal").classList.add("open");
     $("edit-modal").setAttribute("aria-hidden", "false");
 }
+
 function closeEdit() {
 
     $("edit-modal").classList.remove("open");
