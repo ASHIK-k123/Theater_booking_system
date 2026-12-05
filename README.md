@@ -249,7 +249,7 @@ For complete endpoint details, request formats, response examples, and error cod
 - User authentication and authorization.
 - Email booking confirmation.
 - Admin dashboard.
-- Cloud deployment.
+
 
 ---
 
