@@ -529,6 +529,7 @@ async function loadMovies() {
             $("movie-count").textContent =
                 `${state.movies.length} movies`;
         }
+				renderMovieCards(state.movies);
 
     } catch (error) {
         select.innerHTML =
@@ -2144,11 +2145,10 @@ async function initialize() {
 	const customerInput = $("customer-name");
 
 	if (customerInput) {
-	    customerInput.addEventListener("beforeinput", (event) => {
-	        if (event.data && /[^a-zA-Z]/.test(event.data)) {
-	            event.preventDefault();
-	        }
+	    customerInput.addEventListener("input", () => {
+	        customerInput.value = customerInput.value.replace(/[^a-zA-Z ]/g, "");
 	    });
+	}
 
 	    customerInput.addEventListener("input", () => {
 	        customerInput.value = customerInput.value.replace(/[^a-zA-Z]/g, "");
@@ -2297,6 +2297,7 @@ async function initialize() {
     bind("report-movie", "change", generateReport);
     bind("report-date", "change", generateReport);
     bind("report-time", "change", generateReport);
+		bind("movie-search", "input", filterMovies);
 
     bind("report-customer", "input", () => {
         if (state.reportType === "customer") {
