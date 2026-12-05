@@ -325,41 +325,29 @@ function showPage(pageId) {
 }
 
 function setStep(step) {
-
-    if (step < 1 || step > 4) return;
+    if (step < 1 || step > 3) return;
 
     state.currentStep = step;
 
-    document.querySelectorAll(".flow-stage").forEach((element, index) => {
-
-        element.classList.toggle("active", index + 1 === step);
-
+    document.querySelectorAll(".flow-stage").forEach(element => {
+        element.classList.toggle("active", element.id === `stage-${step}`);
     });
 
     document.querySelectorAll("[data-step-indicator]").forEach(element => {
-
         const number = Number(element.dataset.stepIndicator);
 
         element.classList.toggle("active", number === step);
-
         element.classList.toggle("completed", number < step);
-
     });
 
     const stepper = $("stepper");
 
     if (stepper) {
-
         window.scrollTo({
-
             top: Math.max(0, stepper.offsetTop - 22),
-
             behavior: "smooth"
-
         });
-
     }
-
 }
 
 function updateSummary() {
@@ -507,31 +495,26 @@ function renderMovieCards(movies) {
 function getUniqueMovies(movies) {
 
     const uniqueMovies = [];
-
     const seenMovies = new Set();
 
     movies.forEach(movie => {
 
-        if (!movie || movie.active === false) return;
+        if (!movie || movie.active === false || movie.isActive === false) {
+            return;
+        }
 
-        const movieName = String(movie.movieName || "")
-
+        const name = String(movie.movieName || "")
             .trim()
-
             .toLowerCase()
-
             .replace(/\s+/g, " ");
 
-        if (!movieName || seenMovies.has(movieName)) return;
+        if (!name || seenMovies.has(name)) return;
 
-        seenMovies.add(movieName);
-
+        seenMovies.add(name);
         uniqueMovies.push(movie);
-
     });
 
     return uniqueMovies;
-
 }
 
 function shuffleMovies(movies) {
@@ -557,59 +540,48 @@ function shuffleMovies(movies) {
 }
 
 async function loadMovies() {
+    const select = $("movie-select");
 
-    const grid = $("movie-grid");
+    if (!select) return;
 
-    if (!grid) return;
-
-    grid.innerHTML = '<div class="loading-card">Loading movies…</div>';
+    select.disabled = true;
+    select.innerHTML = '<option value="">Loading movies...</option>';
 
     try {
-
         const result = await request(MOVIES_API);
 
-        const activeMovies = Array.isArray(result)
+        state.movies = getUniqueMovies(
+            Array.isArray(result) ? result : []
+        );
 
-            ? result
+        select.innerHTML = '<option value="">Choose a movie</option>';
 
-            : [];
+        state.movies.forEach(movie => {
+            const option = document.createElement("option");
 
-        const uniqueMovies = getUniqueMovies(activeMovies);
+            option.value = movie.movieId;
+            option.textContent = movie.movieName;
 
-        state.movies = shuffleMovies(uniqueMovies);
+            select.appendChild(option);
+        });
 
-        if (!state.movies.length) {
+        select.disabled = false;
 
-            grid.innerHTML = '<div class="empty-state">No movies available.</div>';
-
-            if ($("movie-count")) {
-
-                $("movie-count").textContent = "0 movies";
-
-            }
-
-            return;
-
+        if ($("movie-count")) {
+            $("movie-count").textContent =
+                `${state.movies.length} movies`;
         }
 
-        renderMovieCards(state.movies);
-
     } catch (error) {
+        select.innerHTML =
+            '<option value="">Could not load movies</option>';
 
-        grid.innerHTML = `
+        if ($("movie-error")) {
+            $("movie-error").textContent = error.message;
+        }
 
-            <div class="empty-state">
-
-                Could not load movies: ${escapeHtml(error.message)}
-
-            </div>
-
-        `;
-
-        console.error("Movies API error:", error);
-
+        console.error(error);
     }
-
 }
 
 function filterMovies() {
@@ -628,48 +600,45 @@ function filterMovies() {
 
 }
 
-function selectMovie(movie, card) {
+function selectMovie(movie) {
 
     state.selectedMovie = movie;
-
     state.showtimes = [];
-
     state.selectedSeats.clear();
-
-    document.querySelectorAll(".movie-card").forEach(element => element.classList.remove("selected"));
-
-    if (card) card.classList.add("selected");
 
     const dateInput = $("showDate");
 
     if (dateInput) {
-
         dateInput.min = todayString();
 
-        if (!dateInput.value || dateInput.value < todayString()) dateInput.value = todayString();
-
+        if (!dateInput.value || dateInput.value < todayString()) {
+            dateInput.value = todayString();
+        }
     }
 
     const timeSelect = $("showTime");
 
     if (timeSelect) {
-
         timeSelect.value = "";
-
         timeSelect.disabled = true;
-
+        timeSelect.innerHTML =
+            '<option value="">Loading showtimes...</option>';
     }
 
-    if ($("movie-error")) $("movie-error").textContent = "";
+    if ($("movie-error")) {
+        $("movie-error").textContent = "";
+    }
 
+    if ($("movie-error-details")) {
+        $("movie-error-details").textContent = "";
+    }
+
+    updateSeatSummary();
     updateSummary();
 
-    showPage("booking-page");
-
-    setStep(2);
-
-    loadShowtimes();
-
+    if (movie) {
+        loadShowtimes();
+    }
 }
 
 async function loadShowtimes() {
@@ -1162,182 +1131,112 @@ function renderConfirmation(booking, customerName) {
 
 async function createBooking(event) {
 
-    event.preventDefault();
+    if (event) event.preventDefault();
 
-    const customerName = $("customerName").value.trim();
+    const customerName = $("customer-name").value.trim();
 
     const selectedTime = normalizeTime($("showTime").value);
 
-    const showtime = state.showtimes.find(
-
-        item => normalizeTime(item.showTime) === selectedTime
-
+    const showtime = state.showtimes.find(item =>
+        normalizeTime(item.showTime) === selectedTime
     );
 
     if (!customerName || !showtime || state.selectedSeats.size === 0) {
-
         toast("Please complete all booking details.");
-
         return;
-
     }
 
     const seatIds = [...state.selectedSeats].map(getSeatIdFromCode);
 
     if (seatIds.some(id => id === null)) {
-
         toast("Invalid seat selection.");
-
         return;
-
     }
 
     const button = $("confirm-booking");
 
-    if (button) {
-
-        button.disabled = true;
-
-        button.textContent = "Processing…";
-
-    }
+    button.disabled = true;
+    button.textContent = "Processing...";
 
     let holdToken = null;
 
     try {
 
         const hold = await request(`${SEATS_API}/hold`, {
-
             method: "POST",
-
             headers: {
-
                 "Content-Type": "application/json"
-
             },
-
             body: JSON.stringify({
-
                 showtimeId: showtime.showtimeId,
-
                 seatIds
-
             })
-
         });
 
         holdToken = hold.holdToken;
 
         if (!holdToken) {
-
-            throw new Error("Could not reserve the selected seats.");
-
+            throw new Error("Could not reserve seats.");
         }
 
         const booking = await request(`${SEATS_API}/confirm`, {
-
             method: "POST",
-
             headers: {
-
                 "Content-Type": "application/json"
-
             },
-
             body: JSON.stringify({
-
                 customerName,
-
                 showtimeId: showtime.showtimeId,
-
                 seatIds,
-
                 holdToken
-
             })
-
         });
-
-        const normalizedBooking = {
-
-            ...booking,
-
-            bookingID: booking.bookingID ?? booking.bookingId,
-
-            customerName: booking.customerName || customerName,
-
-            movieName: booking.movieName || state.selectedMovie?.movieName,
-
-            showDate: booking.showDate || $("showDate").value,
-
-            showTime: booking.showTime || $("showTime").value,
-
-            seatsBooked: booking.seatsBooked ?? state.selectedSeats.size,
-
-            totalAmount: booking.totalAmount ?? getSelectedSeatTotal()
-
-        };
 
         holdToken = null;
 
-        renderConfirmation(normalizedBooking, customerName);
+        const finalBooking = {
+            ...booking,
+            bookingID: booking.bookingID ?? booking.bookingId,
+            customerName: booking.customerName || customerName,
+            movieName: booking.movieName || state.selectedMovie.movieName,
+            showDate: booking.showDate || $("showDate").value,
+            showTime: booking.showTime || $("showTime").value,
+            seatsBooked: booking.seatsBooked ?? state.selectedSeats.size,
+            totalAmount: booking.totalAmount ?? getSelectedSeatTotal()
+        };
 
-        await loadSeatAvailability();
+        renderConfirmation(finalBooking, customerName);
 
-        setStep(4);
+        setStep(3);
 
         toast("Booking confirmed successfully!");
 
     } catch (error) {
 
         if (holdToken) {
-
             try {
-
                 await request(`${SEATS_API}/release`, {
-
                     method: "POST",
-
                     headers: {
-
                         "Content-Type": "application/json"
-
                     },
-
                     body: JSON.stringify({
-
                         showtimeId: showtime.showtimeId,
-
                         holdToken
-
                     })
-
                 });
-
             } catch (releaseError) {
-
-                console.error("Seat release error:", releaseError);
-
+                console.error(releaseError);
             }
-
         }
-
-        console.error("Booking error:", error);
 
         toast(`Booking failed: ${error.message}`);
 
     } finally {
 
-        if (button) {
-
-            button.disabled = false;
-
-            button.innerHTML = 'Confirm booking <span>→</span>';
-
-        }
-
+        button.disabled = false;
+        button.innerHTML = 'Confirm booking <span>→</span>';
     }
-
 }
 
 async function loadBookings() {
@@ -2251,109 +2150,100 @@ async function initialize() {
     console.log("CineBook JavaScript initialized.");
 
     document.querySelectorAll(".side-link").forEach(link => {
-
-        link.addEventListener("click", () => showPage(link.dataset.page));
-
+        link.addEventListener("click", () => {
+            showPage(link.dataset.page);
+        });
     });
 
     const brand = document.querySelector(".brand");
 
     if (brand) {
-
         brand.addEventListener("click", event => {
-
             event.preventDefault();
-
             showPage("booking-page");
-
             setStep(1);
-
         });
-
     }
 
     const dateInput = $("showDate");
 
     if (dateInput) {
-
         dateInput.min = todayString();
-
         dateInput.value = todayString();
-
     }
+
+    bind("movie-select", "change", () => {
+
+        const movieId = $("movie-select").value;
+
+        const movie = state.movies.find(item =>
+            String(item.movieId) === movieId
+        );
+
+        selectMovie(movie || null);
+    });
 
     bind("showDate", "change", () => {
 
         state.selectedSeats.clear();
 
-        if ($("showTime")) {
+        $("showTime").value = "";
+        $("showTime").disabled = true;
 
-            $("showTime").value = "";
+        updateSeatSummary();
 
-            $("showTime").disabled = true;
-
+        if (state.selectedMovie) {
+            loadShowtimes();
         }
-
-        updateSummary();
-
-        loadShowtimes();
-
     });
 
     bind("showTime", "change", () => {
-
         state.selectedSeats.clear();
-
-        updateSummary();
-
+        updateSeatSummary();
     });
 
-    bind("movie-search", "input", filterMovies);
+	const continueButton = $("to-seats");
 
-    bind("to-seats", "click", async () => {
+	if (continueButton) {
+	    continueButton.addEventListener("click", async () => {
+	        const error = $("movie-error-details");
 
-        const error = $("movie-error-details");
+	        if (error) error.textContent = "";
 
-        if (error) error.textContent = "";
+	        const customerName = $("customer-name")?.value.trim();
+	        const showDate = $("showDate")?.value;
+	        const showTime = $("showTime")?.value;
 
-        const customerName = $("customerName")?.value.trim();
+	        if (!state.selectedMovie) {
+	            if (error) error.textContent = "Please select a movie.";
+	            return;
+	        }
 
-        if (!state.selectedMovie) {
+	        if (!showDate || !showTime) {
+	            if (error) error.textContent = "Please select a date and showtime.";
+	            return;
+	        }
 
-            if (error) error.textContent = "Please choose a movie.";
+	        if (!customerName) {
+	            if (error) error.textContent = "Please enter your name.";
+	            $("customer-name")?.focus();
+	            return;
+	        }
 
-            return;
-
-        }
-
-        if (!dateInput?.value || !$("showTime")?.value) {
-
-            if (error) error.textContent = "Please select a show date and showtime.";
-
-            return;
-
-        }
-
-        if (!customerName) {
-
-            if (error) error.textContent = "Please enter the customer name.";
-
-            $("customerName")?.focus();
-
-            return;
-
-        }
-
-        await resetSeats();
-
-        setStep(3);
-
-    });
+	        try {
+	            await resetSeats();
+	            setStep(2);
+	        } catch (err) {
+	            console.error("Seat loading error:", err);
+	            if (error) error.textContent = "Unable to load seats. Please try again.";
+	        }
+	    });
+	}
 
     document.querySelectorAll("[data-back]").forEach(button => {
-
-        button.addEventListener("click", () => setStep(Number(button.dataset.back)));
-
+        button.addEventListener("click", () => {
+            setStep(Number(button.dataset.back));
+        });
     });
 
     bind("confirm-booking", "click", createBooking);
@@ -2361,101 +2251,70 @@ async function initialize() {
     bind("back-home", "click", () => {
 
         state.selectedSeats.clear();
-
         state.selectedMovie = null;
-
         state.showtimes = [];
 
-        if ($("customerName")) $("customerName").value = "";
+        $("movie-select").value = "";
+        $("customer-name").value = "";
 
-        if ($("showTime")) {
+        $("showDate").value = todayString();
 
-            $("showTime").value = "";
-
-            $("showTime").disabled = true;
-
-        }
+        $("showTime").value = "";
+        $("showTime").disabled = true;
 
         updateSeatSummary();
+        updateSummary();
 
         showPage("booking-page");
-
         setStep(1);
-
     });
 
     bind("refresh-bookings", "click", loadBookings);
-
-	bind("history-search", "input", () => {
-
-	    console.log("1. Search event triggered");
-
-	    console.log("2. Search value:", $("history-search").value);
-
-	    console.log("3. Total bookings:", state.bookings.length);
-
-	    console.table(state.bookings.map(booking => ({
-
-	        movie: booking.movieName,
-
-	        customer: booking.customerName
-
-	    })));
-
-	    renderBookings();
-
-	});
+    bind("history-search", "input", renderBookings);
 
     document.querySelectorAll(".report-tab").forEach(button => {
-
-        button.addEventListener("click", () => setReportType(button.dataset.reportType));
-
+        button.addEventListener("click", () => {
+            setReportType(button.dataset.reportType);
+        });
     });
 
     bind("generate-report", "click", generateReport);
-
     bind("refresh-report", "click", loadReportData);
-
     bind("report-movie", "change", generateReport);
-
     bind("report-date", "change", generateReport);
-
     bind("report-time", "change", generateReport);
 
-	bind("report-customer", "input", () => {
-
-	    if (state.reportType === "customer") {
-
-	        generateReport();
-
-	    }
-
-	});
+    bind("report-customer", "input", () => {
+        if (state.reportType === "customer") {
+            generateReport();
+        }
+    });
 
     bind("close-edit", "click", closeEdit);
-
     bind("cancel-edit", "click", closeEdit);
-
     bind("edit-form", "submit", saveEdit);
 
     bind("edit-modal", "click", event => {
-
-        if (event.target === $("edit-modal")) closeEdit();
-
+        if (event.target === $("edit-modal")) {
+            closeEdit();
+        }
     });
 
     document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape" && $("edit-modal")?.classList.contains("open")) closeEdit();
-
+        if (
+            event.key === "Escape" &&
+            $("edit-modal").classList.contains("open")
+        ) {
+            closeEdit();
+        }
     });
 
     createSeatMap();
 
     updateSeatSummary();
+    updateSummary();
 
     await loadMovies();
-
 }
 
 document.addEventListener("DOMContentLoaded", initialize);

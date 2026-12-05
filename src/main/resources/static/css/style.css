@@ -5523,8 +5523,7 @@ footer {
     border-color: #9b8cef;
     box-shadow: 0 0 0 3px #9282ed1b;
 }
-#stage-2 .selection-fields { margin-top: 0; margin-bottom: 22px; }
-#stage-2 .details-layout { margin-top: 4px; }
+
 @media (max-width: 640px) {
     .movie-search-wrap { max-width: none; }
 }
