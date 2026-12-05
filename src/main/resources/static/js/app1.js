@@ -28,7 +28,9 @@ const state = {
 
     reportType: "overall",
 
-    reportBookings: []
+    reportBookings: [],
+	
+		ticketCategory: ""
 
 };
 
@@ -351,77 +353,33 @@ function setStep(step) {
 }
 
 function updateSummary() {
-
     const movie = state.selectedMovie;
 
     if ($("summary-movie")) {
-
         $("summary-movie").textContent =
-
             movie?.movieName || "Choose a movie";
-
     }
 
     if ($("summary-genre")) {
-
         $("summary-genre").textContent =
-
             movie?.genre || "Movie screening";
-
     }
 
     const poster = $("summary-poster");
+    const placeholder = $("poster-placeholder");
 
     if (poster) {
-
-        poster.src = movie?.posterUrl || "";
-
-        poster.alt = movie
-
-            ? `${movie.movieName} poster`
-
-            : "Movie poster";
-
+        if (movie?.posterUrl) {
+            poster.src = movie.posterUrl;
+            poster.alt = `${movie.movieName} poster`;
+            poster.hidden = false;
+            if (placeholder) placeholder.hidden = true;
+        } else {
+            poster.removeAttribute("src");
+            poster.hidden = true;
+            if (placeholder) placeholder.hidden = false;
+        }
     }
-
-    if ($("summary-date")) {
-
-        $("summary-date").textContent =
-
-            formatDate($("showDate")?.value);
-
-    }
-
-    if ($("summary-time")) {
-
-        $("summary-time").textContent =
-
-            formatTime($("showTime")?.value);
-
-    }
-
-    if ($("summary-seats")) {
-
-        $("summary-seats").textContent =
-
-            [...state.selectedSeats].sort().join(", ") || "—";
-
-    }
-
-    if ($("summary-count")) {
-
-        $("summary-count").textContent = state.selectedSeats.size;
-
-    }
-
-    if ($("summary-total")) {
-
-        $("summary-total").textContent =
-
-            formatAmount(getSelectedSeatTotal());
-
-    }
-
 }
 
 function renderMovieCards(movies) {
@@ -838,6 +796,8 @@ function createSeatMap() {
             button.dataset.seatCode = name;
 
             button.dataset.category = getSeatCategory(name);
+			button.disabled =
+			button.dataset.category !== state.ticketCategory;
 
             button.title =
 
@@ -983,17 +943,13 @@ async function loadSeatAvailability() {
 
             const status = statusByCode.get(button.dataset.seatCode);
 
-            if (status === "AVAILABLE") {
-
-                button.disabled = false;
-
-            } else {
-
-                button.disabled = true;
-
-                button.classList.add("occupied");
-
-            }
+			if (status === "AVAILABLE") {
+			    button.disabled =
+			        button.dataset.category !== state.ticketCategory;
+			} else {
+			    button.disabled = true;
+			    button.classList.add("occupied");
+			}
 
         });
 
@@ -1129,20 +1085,49 @@ function renderConfirmation(booking, customerName) {
 
 }
 
-async function createBooking(event) {
 
+async function createBooking(event) {
     if (event) event.preventDefault();
 
-    const customerName = $("customer-name").value.trim();
-
-    const selectedTime = normalizeTime($("showTime").value);
+    const customerName = $("customer-name")?.value.trim() || "";
+    const selectedTime = normalizeTime($("showTime")?.value || "");
 
     const showtime = state.showtimes.find(item =>
         normalizeTime(item.showTime) === selectedTime
     );
 
-    if (!customerName || !showtime || state.selectedSeats.size === 0) {
-        toast("Please complete all booking details.");
+    if (!/^[A-Za-z]+$/.test(customerName)) {
+        toast("Customer name must contain only letters (A-Z, a-z).");
+        $("customer-name")?.focus();
+        return;
+    }
+
+    if (!state.selectedMovie) {
+        toast("Please select a movie.");
+        return;
+    }
+
+    if (!showtime) {
+        toast("Please select a valid showtime.");
+        return;
+    }
+
+    if (!state.ticketCategory) {
+        toast("Please select Gold or Silver ticket category.");
+        return;
+    }
+
+    if (state.selectedSeats.size === 0) {
+        toast("Please select at least one seat.");
+        return;
+    }
+
+    const invalidCategorySeat = [...state.selectedSeats].some(seat =>
+        getSeatCategory(seat) !== state.ticketCategory
+    );
+
+    if (invalidCategorySeat) {
+        toast("Selected seats do not match your ticket category.");
         return;
     }
 
@@ -1153,7 +1138,16 @@ async function createBooking(event) {
         return;
     }
 
+    const totalAmount = getSelectedSeatTotal();
+
     const button = $("confirm-booking");
+
+    if (!button) {
+        toast("Booking button not found.");
+        return;
+    }
+
+    const originalButtonContent = button.innerHTML;
 
     button.disabled = true;
     button.textContent = "Processing...";
@@ -1161,7 +1155,6 @@ async function createBooking(event) {
     let holdToken = null;
 
     try {
-
         const hold = await request(`${SEATS_API}/hold`, {
             method: "POST",
             headers: {
@@ -1202,7 +1195,7 @@ async function createBooking(event) {
             showDate: booking.showDate || $("showDate").value,
             showTime: booking.showTime || $("showTime").value,
             seatsBooked: booking.seatsBooked ?? state.selectedSeats.size,
-            totalAmount: booking.totalAmount ?? getSelectedSeatTotal()
+            totalAmount: booking.totalAmount ?? totalAmount
         };
 
         renderConfirmation(finalBooking, customerName);
@@ -1212,7 +1205,6 @@ async function createBooking(event) {
         toast("Booking confirmed successfully!");
 
     } catch (error) {
-
         if (holdToken) {
             try {
                 await request(`${SEATS_API}/release`, {
@@ -1226,16 +1218,16 @@ async function createBooking(event) {
                     })
                 });
             } catch (releaseError) {
-                console.error(releaseError);
+                console.error("Seat release failed:", releaseError);
             }
         }
 
+        console.error("Booking error:", error);
         toast(`Booking failed: ${error.message}`);
 
     } finally {
-
         button.disabled = false;
-        button.innerHTML = 'Confirm booking <span>→</span>';
+        button.innerHTML = originalButtonContent;
     }
 }
 
@@ -2148,6 +2140,20 @@ async function generateReport() {
 async function initialize() {
 
     console.log("CineBook JavaScript initialized.");
+	
+	const customerInput = $("customer-name");
+
+	if (customerInput) {
+	    customerInput.addEventListener("beforeinput", (event) => {
+	        if (event.data && /[^a-zA-Z]/.test(event.data)) {
+	            event.preventDefault();
+	        }
+	    });
+
+	    customerInput.addEventListener("input", () => {
+	        customerInput.value = customerInput.value.replace(/[^a-zA-Z]/g, "");
+	    });
+	}
 
     document.querySelectorAll(".side-link").forEach(link => {
         link.addEventListener("click", () => {
@@ -2229,6 +2235,14 @@ async function initialize() {
 	            $("customer-name")?.focus();
 	            return;
 	        }
+			if (!state.ticketCategory) {
+			    if (error) {
+			        error.textContent = "Please select a ticket category.";
+			    }
+
+			    $("ticket-category")?.focus();
+			    return;
+			}
 
 	        try {
 	            await resetSeats();
@@ -2308,6 +2322,15 @@ async function initialize() {
             closeEdit();
         }
     });
+	
+	bind("ticket-category", "change", () => {
+	    state.ticketCategory = $("ticket-category").value;
+
+	    state.selectedSeats.clear();
+
+	    createSeatMap();
+	    updateSeatSummary();
+	});
 
     createSeatMap();
 

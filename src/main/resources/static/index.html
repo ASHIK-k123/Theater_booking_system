@@ -164,14 +164,13 @@
 
                                 <label class="control" for="customer-name">
                                     <span>Customer name</span>
-                                    <input
-                                        type="text"
-                                        id="customer-name"
-                                        maxlength="100"
-                                        placeholder="Enter customer name"
-                                        autocomplete="name"
-                                        oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
-                                        required>
+									<input
+									    type="text"
+									    id="customer-name"
+									    placeholder="Enter customer name"
+									    autocomplete="off"
+									    required
+									>
                                 </label>
 
                             </div>
@@ -180,9 +179,14 @@
                             <div class="inline-error" id="movie-error-details" role="alert"></div>
 
                             <div class="stage-actions">
-                                <span class="helper-text">
-                                    Ticket prices: <b>Gold ₹250</b> · <b>Silver ₹150</b>
-                                </span>
+								<label class="control ticket-category-control" for="ticket-category">
+								    <span>Select ticket category</span>
+								    <select id="ticket-category" required>
+								        <option value="">Choose ticket price</option>
+								        <option value="GOLD">Gold - ₹250</option>
+								        <option value="SILVER">Silver - ₹150</option>
+								    </select>
+								</label>
                                 <button class="btn btn-primary" id="to-seats" type="button">
                                     Continue to seat selection <span>→</span>
                                 </button>
@@ -190,44 +194,32 @@
 
                         </div>
 
-                        <aside class="order-card">
+						<aside class="movie-preview-card">
+						    <div class="movie-preview-heading">
+						        <span class="eyebrow">MOVIE PREVIEW</span>
+						        <span class="preview-dot"></span>
+						    </div>
 
-                            <span class="eyebrow">YOUR ORDER</span>
+						    <div class="movie-preview-image">
+						        <img
+						            id="summary-poster"
+						            src=""
+						            alt="Selected movie poster"
+						            hidden
+						        >
 
-                            <div class="order-movie">
-                                <img alt="Selected movie poster" id="summary-poster" src="">
-                                <div>
-                                    <strong id="summary-movie">Choose a movie</strong>
-                                    <small id="summary-genre">Movie screening</small>
-                                </div>
-                            </div>
+						        <div id="poster-placeholder">
+						            <span>🎬</span>
+						            <h3>Choose your movie</h3>
+						            <p>Your selected movie poster will appear here.</p>
+						        </div>
+						    </div>
 
-                            <div class="order-line">
-                                <span>Date</span>
-                                <b id="summary-date">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Showtime</span>
-                                <b id="summary-time">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Seats</span>
-                                <b id="summary-seats">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Tickets</span>
-                                <b id="summary-count">0</b>
-                            </div>
-
-                            <div class="order-total">
-                                <span>Total amount</span>
-                                <strong id="summary-total">₹0</strong>
-                            </div>
-
-                        </aside>
+						    <div class="movie-preview-info">
+						        <h3 id="summary-movie">Choose a movie</h3>
+						        <p id="summary-genre">Movie screening</p>
+						    </div>
+						</aside>
 
                     </div>
 
