@@ -382,8 +382,8 @@ function updateSummary() {
     }
 }
 
-function renderMovieCards(movies) {
 
+function renderMovieCards(movies) {
     const grid = $("movie-grid");
 
     if (!grid) return;
@@ -391,66 +391,57 @@ function renderMovieCards(movies) {
     grid.innerHTML = "";
 
     if (!movies.length) {
-
         grid.innerHTML = '<div class="empty-state">No movies match your search.</div>';
-
         if ($("movie-count")) $("movie-count").textContent = "0 movies";
-
         return;
-
     }
 
     if ($("movie-count")) {
-
-        $("movie-count").textContent = `${movies.length} movie${movies.length === 1 ? "" : "s"}`;
-
+        $("movie-count").textContent = `${movies.length} movies`;
     }
 
     movies.forEach((movie, index) => {
-
-        console.log("Movie:", movie.movieName, "Poster URL:", movie.posterUrl);
-
         const card = document.createElement("button");
-
         card.type = "button";
-
         card.className = "movie-card";
 
+        const posterUrl = movie.posterUrl
+            ? new URL(movie.posterUrl, window.location.origin).href
+            : "";
+
         card.innerHTML = `
-
             <div class="movie-poster-wrap">
-
-                <img class="movie-poster" src="${escapeHtml(movie.posterUrl || "")}" alt="${escapeHtml(movie.movieName)} poster">
-
+                <img class="movie-poster"
+                     src="${escapeHtml(posterUrl)}"
+                     alt="${escapeHtml(movie.movieName)} poster">
                 <span class="poster-label">${index === 0 ? "NOW SHOWING" : "IN CINEMAS"}</span>
-
                 <span class="poster-play">▶</span>
-
             </div>
-
             <div class="movie-card-info">
-
                 <strong>${escapeHtml(movie.movieName)}</strong>
-
                 <small>${escapeHtml(movie.genre || "Movie")} · ${escapeHtml(movie.durationMinutes || "—")} min</small>
-
                 <span class="movie-check">✓</span>
-
-            </div>`;
+            </div>
+        `;
 
         const poster = card.querySelector(".movie-poster");
 
-        poster.addEventListener("error", () => poster.classList.add("poster-missing"));
+        poster.addEventListener("error", () => {
+            console.error("Poster failed:", poster.src);
+            poster.classList.add("poster-missing");
+        });
 
-        poster.addEventListener("load", () => poster.classList.remove("poster-missing"));
+        poster.addEventListener("load", () => {
+            console.log("Poster loaded:", poster.src);
+            poster.classList.remove("poster-missing");
+        });
 
         card.addEventListener("click", () => selectMovie(movie, card));
 
         grid.appendChild(card);
-
     });
-
 }
+
 
 function getUniqueMovies(movies) {
 
@@ -2144,13 +2135,9 @@ async function initialize() {
 
     console.log("CineBook JavaScript initialized.");
 
-    const customerInput = $("customer-name");
-
-if (customerInput) {
-    customerInput.addEventListener("input", () => {
-        customerInput.value = customerInput.value.replace(/[^a-zA-Z ]/g, "");
-    });
-}
+    $("customer-name")?.addEventListener("input", function () {
+    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+});
 
     document.querySelectorAll(".side-link").forEach(link => {
         link.addEventListener("click", () => {
