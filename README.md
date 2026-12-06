@@ -290,9 +290,7 @@ For complete endpoint details, request formats, response examples, and error cod
 
 #### 1. Booking Home Screen
 
-#### 1. Booking Home Screen
-
-![Booking Home Screen](./BookingHomeScreen.png)
+![Booking Home Screen](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Homescreen.png)
 
 #### 2. Seat Selection
 
