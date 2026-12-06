@@ -6,7 +6,11 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="#f5f7ff" name="theme-color">
-    <title>CineBook — Movie Tickets</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <title>Theatre Ticket
+	Booking Management — Movie Tickets</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -28,8 +32,8 @@
         <aside class="sidebar">
 
             <a aria-label="CineBook home" class="brand" href="#">
-                <span class="brand-icon">C</span>
-                <span>CINE<span>BOOK</span></span>
+                
+                <span>Theatre Ticket <span> Booking Management</span></span>
             </a>
 
             <div class="side-label">MENU</div>
@@ -57,9 +61,10 @@
             <div class="sidebar-bottom">
 
                 <div class="profile-mini">
-                    <div class="avatar">C</div>
+                    <div class="avatar">TB</div>
                     <div>
-                        <strong>CineBook</strong>
+                        <strong>Theatre Ticket
+						Booking Management</strong>
                         <small>Ticket desk</small>
                     </div>
                     <span class="online-dot"></span>
@@ -83,7 +88,7 @@
                         <span class="live-dot"></span>
                         Booking open
                     </span>
-                    <div class="top-avatar">C</div>
+                    
                 </div>
 
             </header>
@@ -97,8 +102,8 @@
                     <div class="step active" data-step-indicator="1">
                         <span>01</span>
                         <div>
-                            <strong>Movies</strong>
-                            <small>Explore movies</small>
+                            <strong>Booking details</strong>
+                            <small>Movie, date &amp; show</small>
                         </div>
                     </div>
 
@@ -107,8 +112,8 @@
                     <div class="step" data-step-indicator="2">
                         <span>02</span>
                         <div>
-                            <strong>Movie details</strong>
-                            <small>Choose date &amp; show</small>
+                            <strong>Your seats</strong>
+                            <small>Pick your spots</small>
                         </div>
                     </div>
 
@@ -117,16 +122,6 @@
                     <div class="step" data-step-indicator="3">
                         <span>03</span>
                         <div>
-                            <strong>Your seats</strong>
-                            <small>Pick your spots</small>
-                        </div>
-                    </div>
-
-                    <i></i>
-
-                    <div class="step" data-step-indicator="4">
-                        <span>04</span>
-                        <div>
                             <strong>Confirmation</strong>
                             <small>You're all set</small>
                         </div>
@@ -134,96 +129,67 @@
 
                 </div>
 
-                <!-- STEP 1: MOVIE SELECTION -->
-
                 <section class="flow-panel glass flow-stage active" id="stage-1">
 
                     <div class="section-head">
                         <div>
-                            <span class="eyebrow">STEP 01 · NOW SHOWING</span>
-                            <h2>Explore movies</h2>
-                            <p>Choose a movie to view available dates and showtimes.</p>
+                            <span class="eyebrow">STEP 01 · BOOK YOUR TICKET</span>
+                            <h2>Choose your movie and show</h2>
+                            <p>Select your movie, date, showtime and enter your details.</p>
                         </div>
-
                         <span class="soft-pill" id="movie-count">Loading movies</span>
-                    </div>
-
-                    <div class="movie-search-wrap">
-                        <label class="movie-search-label" for="movie-search">Find a movie</label>
-                        <input
-                            autocomplete="off"
-                            class="movie-search"
-                            id="movie-search"
-                            placeholder="Search movies by name or genre..."
-                            type="search">
-                    </div>
-
-                    <div class="movie-grid" id="movie-grid">
-                        <div class="empty-state">Please select a show date first.</div>
-                    </div>
-
-                    <div class="inline-error" id="movie-error" role="alert"></div>
-
-                    <div class="stage-actions">
-                        <span class="helper-text">
-                            Ticket prices: <b>Gold ₹250</b> · <b>Silver ₹150</b>
-                        </span>
-                    </div>
-
-                </section>
-
-                <!-- STEP 2: BOOKING DETAILS -->
-
-                <section class="flow-panel glass flow-stage" id="stage-2">
-
-                    <div class="section-head">
-                        <div>
-                            <span class="eyebrow">STEP 02 · BOOKING DETAILS</span>
-                            <h2>Choose your show</h2>
-                            <p>Select the date, showtime and enter the booking name.</p>
-                        </div>
-
-                        <span class="soft-pill">Almost there</span>
-                    </div>
-
-                    <div class="selection-fields">
-
-                        <label class="control">
-                            <span>Select show date</span>
-                            <input id="showDate" required type="date">
-                        </label>
-
-                        <label class="control">
-                            <span>Select showtime</span>
-                            <select disabled id="showTime" required>
-                                <option value="">Select a movie first</option>
-                            </select>
-                        </label>
-
                     </div>
 
                     <div class="details-layout">
 
                         <div>
 
-                            <label class="control">
-                                <span>Customer name</span>
-                                <input
-                                    autocomplete="name"
-                                    id="customerName"
-                                    maxlength="100"
-                                    placeholder="Enter your full name"
-                                    required
-                                    type="text">
-                            </label>
+                            <div class="selection-fields">
 
+                                <label class="control" for="movie-select">
+                                    <span>Select movie</span>
+                                    <select id="movie-select" required>
+                                        <option value="">Loading movies...</option>
+                                    </select>
+                                </label>
+
+                                <label class="control" for="showDate">
+                                    <span>Select show date</span>
+                                    <input id="showDate" type="date" required>
+                                </label>
+
+                                <label class="control" for="showTime">
+                                    <span>Select showtime</span>
+                                    <select id="showTime" disabled required>
+                                        <option value="">Select a movie first</option>
+                                    </select>
+                                </label>
+
+                                <label class="control" for="customer-name">
+                                    <span>Customer name</span>
+									<input
+									    type="text"
+									    id="customer-name"
+									    placeholder="Enter customer name"
+									    autocomplete="off"
+									    required
+									>
+                                </label>
+
+                            </div>
+
+                            <div class="inline-error" id="movie-error" role="alert"></div>
                             <div class="inline-error" id="movie-error-details" role="alert"></div>
 
                             <div class="stage-actions">
-                                <button class="btn btn-quiet" data-back="1" type="button">
-                                    ← Back
-                                </button>
-
+								<label class="control ticket-category-control" for="ticket-category">
+								    <span>Select ticket category</span>
+								    <select id="ticket-category" required>
+								        <option value="">Choose ticket price</option>
+								        <option value="GOLD">Gold - ₹250</option>
+								        <option value="SILVER">Silver - ₹150</option>
+								    </select>
+								</label>
                                 <button class="btn btn-primary" id="to-seats" type="button">
                                     Continue to seat selection <span>→</span>
                                 </button>
@@ -231,56 +197,41 @@
 
                         </div>
 
-                        <aside class="order-card">
+						<aside class="movie-preview-card">
+						    <div class="movie-preview-heading">
+						        <span class="eyebrow">MOVIE PREVIEW</span>
+						        <span class="preview-dot"></span>
+						    </div>
 
-                            <span class="eyebrow">YOUR ORDER</span>
+						    <div class="movie-preview-image">
+						        <img
+						            id="summary-poster"
+						            src=""
+						            alt="Selected movie poster"
+						            hidden
+						        >
 
-                            <div class="order-movie">
-                                <img alt="Selected movie poster" id="summary-poster" src="">
-                                <div>
-                                    <strong id="summary-movie">Choose a movie</strong>
-                                    <small id="summary-genre">Movie screening</small>
-                                </div>
-                            </div>
+						        <div id="poster-placeholder">
+						            <span>🎬</span>
+						            <h3>Choose your movie</h3>
+						            <p>Your selected movie poster will appear here.</p>
+						        </div>
+						    </div>
 
-                            <div class="order-line">
-                                <span>Date</span>
-                                <b id="summary-date">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Showtime</span>
-                                <b id="summary-time">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Seats</span>
-                                <b id="summary-seats">—</b>
-                            </div>
-
-                            <div class="order-line">
-                                <span>Tickets</span>
-                                <b id="summary-count">0</b>
-                            </div>
-
-                            <div class="order-total">
-                                <span>Total amount</span>
-                                <strong id="summary-total">₹0</strong>
-                            </div>
-
-                        </aside>
+						    
+						</aside>
 
                     </div>
 
                 </section>
 
-                <!-- STEP 3: SEAT SELECTION -->
+                <!-- STEP 2: SEAT SELECTION -->
 
-                <section class="flow-panel glass flow-stage" id="stage-3">
+                <section class="flow-panel glass flow-stage" id="stage-2">
 
                     <div class="section-head">
                         <div>
-                            <span class="eyebrow">STEP 03 · YOUR VIEW</span>
+                            <span class="eyebrow">STEP 02 · YOUR VIEW</span>
                             <h2>Select your seats</h2>
                             <p>Choose the seats you want for this show.</p>
                         </div>
@@ -321,7 +272,7 @@
 
                     <div class="stage-actions">
 
-                        <button class="btn btn-quiet" data-back="2" type="button">
+                        <button class="btn btn-quiet" data-back="1" type="button">
                             ← Back
                         </button>
 
@@ -333,9 +284,9 @@
 
                 </section>
 
-                <!-- STEP 4: CONFIRMATION -->
+                <!-- STEP 3: CONFIRMATION -->
 
-                <section class="flow-panel glass flow-stage confirmation-stage" id="stage-4">
+                <section class="flow-panel glass flow-stage confirmation-stage" id="stage-3">
 
                     <div class="success-mark">✓</div>
 
@@ -350,7 +301,8 @@
                     <div class="ticket-confirmation" id="confirmation-ticket">
 
                         <div class="ticket-confirm-top">
-                            <span>CINEBOOK · ADMIT ONE</span>
+                            <span>Theatre Ticket
+							Booking Management · ADMIT ONE</span>
                             <span class="ticket-status">CONFIRMED</span>
                         </div>
 
@@ -446,7 +398,8 @@
                 <div class="history-intro glass">
 
                     <div>
-                        <span class="eyebrow">CINEBOOK ANALYTICS</span>
+                        <span class="eyebrow">Theatre Ticket
+						Booking Management ANALYTICS</span>
                         <h2>Reports &amp; Insights</h2>
                         <p>Analyze bookings, ticket sales and revenue.</p>
                     </div>
@@ -609,9 +562,11 @@
             <!-- FOOTER -->
 
             <footer>
-                <span class="footer-brand">CINEBOOK</span>
+                <span class="footer-brand">Theatre Ticket
+				Booking Management</span>
                 <span>Made for movie lovers · Powered by Spring Boot &amp; MySQL</span>
-                <span>© 2026 CineBook</span>
+                <span>© 2026 Theatre Ticket
+				Booking Management</span>
             </footer>
 
         </main>
@@ -671,8 +626,12 @@
                 </div>
 
                 <div class="control">
-                    <span>Number of seats</span>
-                    <input id="edit-seats" readonly type="number">
+					<label for="edit-seats">Seat numbers</label>
+					<input
+					    type="text"
+					    id="edit-seats"
+					    readonly
+					>
                 </div>
 
                 <p class="modal-hint">
@@ -703,7 +662,6 @@
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/app.js" defer></script>
-
+    <script src="/js/app3.js?v=2" defer></script>
 </body>
 </html>
