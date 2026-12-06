@@ -408,6 +408,8 @@ function renderMovieCards(movies) {
 
     movies.forEach((movie, index) => {
 
+        console.log("Movie:", movie.movieName, "Poster URL:", movie.posterUrl);
+
         const card = document.createElement("button");
 
         card.type = "button";
@@ -1097,11 +1099,11 @@ async function createBooking(event) {
         normalizeTime(item.showTime) === selectedTime
     );
 
-    if (!/^[A-Za-z]+$/.test(customerName)) {
-        toast("Customer name must contain only letters (A-Z, a-z).");
-        $("customer-name")?.focus();
-        return;
-    }
+    if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(customerName.trim())) {
+    toast("Customer name must contain only letters.");
+    $("customer-name")?.focus();
+    return;
+}
 
     if (!state.selectedMovie) {
         toast("Please select a movie.");
@@ -2144,11 +2146,11 @@ async function initialize() {
 
     const customerInput = $("customer-name");
 
-    if (customerInput) {
-        customerInput.addEventListener("input", () => {
-            customerInput.value = customerInput.value.replace(/[^a-zA-Z ]/g, "");
-        });
-    }
+if (customerInput) {
+    customerInput.addEventListener("input", () => {
+        customerInput.value = customerInput.value.replace(/[^a-zA-Z ]/g, "");
+    });
+}
 
     document.querySelectorAll(".side-link").forEach(link => {
         link.addEventListener("click", () => {
