@@ -1,18 +1,16 @@
-# 🎬 CineBook – Theatre Ticket Booking Management System
+#  CineBook – Theatre Ticket Booking Management System
 
 CineBook is a web-based theatre ticket booking and management application developed using **Java, Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
 
 It provides a complete online theatre booking experience where users can explore movies, select show dates and showtimes, choose seats, and confirm bookings. It also includes booking history, ticket management, and report generation.
 
-🌐 **Live Website:** https://theaterbookingsystem-production.up.railway.app/
-
-📂 **GitHub Repository:** https://github.com/ASHIK-k123/Theater_booking_system
+ **Live Website:** https://theaterbookingsystem-production.up.railway.app/
 
 ---
 
-## ✨ Features
+##  Features
 
-### 🎥 Movie Management
+### Movie Management
 - Display available movies with poster images.
 - Search movies by name or genre.
 - Random movie display on the home page.
@@ -20,7 +18,7 @@ It provides a complete online theatre booking experience where users can explore
 - View available showtimes based on the selected movie and date.
 - Automatically filter unavailable or inactive movies.
 
-### 🎟️ Ticket Booking
+### Ticket Booking
 - Select a movie, booking date, and showtime.
 - Interactive theatre seat selection.
 - 120 seats arranged in 10 rows (A–J), with 12 seats per row.
@@ -29,14 +27,14 @@ It provides a complete online theatre booking experience where users can explore
 - Booking confirmation with customer details.
 - Automatic ticket price calculation.
 
-### 💺 Seat Categories and Pricing
+### Seat Categories and Pricing
 
 | Seat Category | Rows | Price per Seat |
 |---|---|---:|
 | Gold | A, B, C | ₹250 |
 | Silver | D–J | ₹150 |
 
-### 📋 Booking Management
+### Booking Management
 - View complete booking history.
 - Display actual booked seat numbers (A1, A2, etc.).
 - Edit customer details.
@@ -44,7 +42,7 @@ It provides a complete online theatre booking experience where users can explore
 - Automatically release cancelled seats for future bookings.
 - Prevent multiple customers from booking the same seat simultaneously.
 
-### 📊 Reports and Analytics
+### Reports and Analytics
 - Overall booking report.
 - Movie-wise booking report.
 - Date-wise booking report.
@@ -53,7 +51,7 @@ It provides a complete online theatre booking experience where users can explore
 - Booking statistics and summaries.
 - Total bookings, seats booked, and revenue calculation.
 
-### 🕒 Automatic Showtime Scheduling
+### Automatic Showtime Scheduling
 - Automatically generates showtimes for the next 10 days.
 - Generates up to three showtimes per movie per day.
 - Avoids duplicate showtime generation.
@@ -61,7 +59,7 @@ It provides a complete online theatre booking experience where users can explore
 - Automatically creates seat availability records for generated showtimes.
 - Runs at application startup and checks the schedule daily at midnight (Asia/Kolkata).
 
-### 🔒 Validation and Error Handling
+### Validation and Error Handling
 - Customer name validation.
 - Positive seat count validation.
 - Show time format validation.
@@ -71,7 +69,7 @@ It provides a complete online theatre booking experience where users can explore
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 ### Frontend
 - HTML5
@@ -101,7 +99,7 @@ It provides a complete online theatre booking experience where users can explore
 
 ---
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 The backend follows a four-layer architecture:
 
@@ -114,7 +112,7 @@ Additional packages include DTOs, exception handling, and the automatic showtime
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 theatre-booking-system/
@@ -148,7 +146,7 @@ theatre-booking-system/
 
 ---
 
-## 🗄️ Database Configuration
+##  Database Configuration
 
 ### 1. Create the Database
 
@@ -209,7 +207,7 @@ The scheduler:
 
 ---
 
-## 🚀 How to Run the Project
+## How to Run the Project
 
 ### Prerequisites
 - Java 21
@@ -237,7 +235,7 @@ git clone https://github.com/ASHIK-k123/Theater_booking_system.git
 
 ---
 
-## 🔗 REST API Documentation
+##  REST API Documentation
 
 **Local Base URL:**
 
@@ -284,7 +282,7 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
-## 📸 Project Screenshots
+## Project Screenshots
 
 ### Booking Process
 
@@ -338,7 +336,7 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
-## 📡 API Endpoint Screenshots
+## API Endpoint Screenshots
 
 ### Endpoint 1
 
@@ -374,7 +372,7 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - Online payment integration.
 - User authentication and authorization.
@@ -383,7 +381,7 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 
 **Ashik**
 
@@ -391,5 +389,4 @@ Engineering Student
 Alva's Institute of Engineering and Technology
 
 ---
-
-⭐ If you like this project, consider giving the repository a star on GitHub!
+ If you like this project, consider giving the repository a star on GitHub!
