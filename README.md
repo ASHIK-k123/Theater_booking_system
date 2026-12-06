@@ -1,50 +1,77 @@
-# CineBook – Theatre Ticket Booking Management System
+# 🎬 CineBook – Theatre Ticket Booking Management System
 
-CineBook is a web-based theatre ticket booking application developed using **Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
+CineBook is a web-based theatre ticket booking and management application developed using **Java, Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
 
-It allows users to explore movies, select show dates and showtimes, choose seats, confirm bookings, and manage their reservations through a simple and responsive interface.
+It provides a complete online theatre booking experience where users can explore movies, select show dates and showtimes, choose seats, and confirm bookings. It also includes booking history, ticket management, and report generation.
 
-Website Live : https://theaterbookingsystem-production.up.railway.app/
+🌐 **Live Website:** https://theaterbookingsystem-production.up.railway.app/
 
-## Features
+📂 **GitHub Repository:** https://github.com/ASHIK-k123/Theater_booking_system
 
-### Movie Management
+---
+
+## ✨ Features
+
+### 🎥 Movie Management
 - Display available movies with poster images.
 - Search movies by name or genre.
 - Random movie display on the home page.
-- View movie showtimes based on the selected date.
+- Display movie details and descriptions.
+- View available showtimes based on the selected movie and date.
+- Automatically filter unavailable or inactive movies.
 
-### Ticket Booking
-- Select a movie, date, and showtime.
+### 🎟️ Ticket Booking
+- Select a movie, booking date, and showtime.
 - Interactive theatre seat selection.
-- 120 seats arranged in 10 rows (A–J).
-- Real-time seat availability.
-- Temporary seat holding to prevent duplicate selection.
+- 120 seats arranged in 10 rows (A–J), with 12 seats per row.
+- Real-time seat availability checking.
+- Temporary seat holding to prevent duplicate bookings.
 - Booking confirmation with customer details.
+- Automatic ticket price calculation.
 
-### Seat Pricing
+### 💺 Seat Categories and Pricing
 
-| Seat Category | Rows | Price |
+| Seat Category | Rows | Price per Seat |
 |---|---|---:|
 | Gold | A, B, C | ₹250 |
 | Silver | D–J | ₹150 |
 
-### Booking Management
-- View booking history.
-- View actual booked seat numbers.
+### 📋 Booking Management
+- View complete booking history.
+- Display actual booked seat numbers (A1, A2, etc.).
 - Edit customer details.
-- Cancel bookings.
-- Release cancelled seats for future bookings.
+- Cancel existing bookings.
+- Automatically release cancelled seats for future bookings.
+- Prevent multiple customers from booking the same seat simultaneously.
 
-### Reports
+### 📊 Reports and Analytics
 - Overall booking report.
 - Movie-wise booking report.
 - Date-wise booking report.
 - Customer-wise booking report.
 - Showtime-wise booking report.
-- Booking count, total seats, and revenue statistics.
+- Booking statistics and summaries.
+- Total bookings, seats booked, and revenue calculation.
 
-## Technologies Used
+### 🕒 Automatic Showtime Scheduling
+- Automatically generates showtimes for the next 10 days.
+- Generates up to three showtimes per movie per day.
+- Avoids duplicate showtime generation.
+- Prevents past showtimes from appearing for the current date.
+- Automatically creates seat availability records for generated showtimes.
+- Runs at application startup and checks the schedule daily at midnight (Asia/Kolkata).
+
+### 🔒 Validation and Error Handling
+- Customer name validation.
+- Positive seat count validation.
+- Show time format validation.
+- Automatic booking amount calculation.
+- Centralized exception handling.
+- Appropriate HTTP response status codes.
+
+---
+
+## 🛠️ Technologies Used
 
 ### Frontend
 - HTML5
@@ -58,28 +85,36 @@ Website Live : https://theaterbookingsystem-production.up.railway.app/
 - Spring Boot 4.0.9
 - Spring Web
 - Spring Data JPA
-- Hibernate
-- REST API
+- Hibernate ORM
+- RESTful APIs
 
 ### Database
-- MySQL
+- MySQL 8
 - MySQL Workbench
 
-### Development Tools
+### Development and Deployment Tools
 - Spring Tool Suite (STS)
 - Visual Studio Code
+- Maven
 - Git and GitHub
+- Railway
 
-## Project Architecture
+---
 
-The application follows a four-layer backend architecture:
+## 🏗️ Project Architecture
 
-1. **Controller Layer** – Handles HTTP requests and responses.
-2. **Service Layer** – Implements business logic and validation.
-3. **Repository Layer** – Communicates with the database using Spring Data JPA.
-4. **Entity Layer** – Represents database tables.
+The backend follows a four-layer architecture:
 
-## Project Structure
+1. **Controller Layer** – Handles incoming HTTP requests and returns responses.
+2. **Service Layer** – Implements business logic, validation, and booking operations.
+3. **Repository Layer** – Handles database operations using Spring Data JPA.
+4. **Entity Layer** – Represents database tables and their relationships.
+
+Additional packages include DTOs, exception handling, and the automatic showtime scheduler.
+
+---
+
+## 📁 Project Structure
 
 ```text
 theatre-booking-system/
@@ -101,7 +136,7 @@ theatre-booking-system/
 │           │   ├── css/
 │           │   │   └── style.css
 │           │   ├── js/
-│           │   │   └── app.js
+│           │   │   └── app3.js
 │           │   └── images/
 │           │
 │           └── application.properties
@@ -111,7 +146,9 @@ theatre-booking-system/
 └── README.md
 ```
 
-## Database Configuration
+---
+
+## 🗄️ Database Configuration
 
 ### 1. Create the Database
 
@@ -127,115 +164,117 @@ Open:
 
 `src/main/resources/application.properties`
 
-Configure the database connection using environment variables:
+Configure your local database connection:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/theatre_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
 
 spring.datasource.username=${DB_USERNAME:root}
-
 spring.datasource.password=${DB_PASSWORD}
 
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
 spring.jpa.hibernate.ddl-auto=update
-
 spring.jpa.show-sql=true
-
 spring.jpa.properties.hibernate.format_sql=true
 
 spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 ```
 
-Set the following environment variables in your Spring Boot Run Configuration:
+Set these environment variables in your Spring Boot run configuration:
 
 - `DB_USERNAME` – Your MySQL username.
 - `DB_PASSWORD` – Your MySQL password.
 
-**Note:** Never upload actual database passwords or other credentials to GitHub.
+**Security Note:** Never upload actual database passwords or sensitive credentials to GitHub.
 
 ### 3. Initial Database Data
 
-Before using the booking functionality, ensure that the required initial data is available:
+Ensure that the required initial data is available:
 
 - Active movie records in the `movies` table.
 - 120 theatre seat records (A1–J12) in the `theatre_seats` table.
 - Movie poster images inside `src/main/resources/static/images/`.
 
-The application uses the movie and seat records to generate showtimes and seat availability information.
-
 ### 4. Automatic Showtime Generation
 
-CineBook includes a daily showtime scheduler that:
+CineBook uses a scheduled background process to maintain a rolling 10-day showtime schedule.
 
-- Checks and generates showtimes for the next 10 days.
+The scheduler:
+- Checks the upcoming 10 days.
 - Generates up to three showtimes per movie per day.
-- Avoids generating duplicate showtimes.
-- Avoids generating past showtimes for the current day.
-- Creates seat availability records for each generated showtime.
+- Avoids duplicate showtimes.
+- Creates corresponding seat availability records.
+- Runs at application startup and checks daily at midnight using the Asia/Kolkata timezone.
 
-The scheduler runs when the application starts and automatically checks the schedule every day at midnight (Asia/Kolkata).
+---
 
-## How to Run the Project
+## 🚀 How to Run the Project
 
 ### Prerequisites
 - Java 21
-- MySQL Server
+- MySQL Server 8
 - Spring Tool Suite (STS)
 - Maven
 
-### Steps
-1. Clone or download the project.
+### Installation Steps
+
+1. Clone or download the GitHub repository.
+
+```bash
+git clone https://github.com/ASHIK-k123/Theater_booking_system.git
+```
+
 2. Open the project in Spring Tool Suite.
-3. Create the `theatre_db` database in MySQL.
-4. Configure your database environment variables.
+3. Create the `theatre_db` database in MySQL Workbench.
+4. Configure the database environment variables.
 5. Ensure the initial movie and theatre seat records are available.
 6. Wait for Maven dependencies to download.
 7. Run the Spring Boot application.
 8. Open your browser and visit:
 
-   **http://localhost:8080/**
+**http://localhost:8080/**
 
-## REST API Documentation
+---
 
-**Base URL:**
+## 🔗 REST API Documentation
 
-`http://localhost:8080/api/v1/theatre-bookings`
+**Local Base URL:**
+
+```text
+http://localhost:8080/api/v1/theatre-bookings
+```
 
 ### Theatre Booking APIs
 
-| Method | Endpoint | Description |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
 | POST | `/` | Create a booking |
-| GET | `/` | Get all bookings |
-| GET | `/{id}` | Get booking by ID |
-| PUT | `/{id}` | Update a booking |
-| DELETE | `/{id}` | Cancel a booking |
+| GET | `/` | Retrieve all bookings |
+| GET | `/{id}` | Retrieve booking by ID |
+| PUT | `/{id}` | Update booking |
+| DELETE | `/{id}` | Cancel booking |
 | GET | `/reports/date?showDate=YYYY-MM-DD` | Date-wise report |
 | GET | `/reports/movie?movieName=NAME` | Movie-wise report |
 | GET | `/reports/customer?customerName=NAME` | Customer-wise report |
 
-Additional APIs are available for:
+### Additional APIs
 
-- Retrieving movies and showtimes.
+The application also provides APIs for:
+
+- Retrieving movies.
+- Retrieving available showtimes.
 - Checking seat availability.
 - Temporarily holding seats.
 - Releasing held seats.
 - Confirming bookings.
-- Retrieving booked seat numbers.
+- Retrieving actual booked seat numbers.
 
 For complete endpoint details, request formats, response examples, and error codes, refer to **[API_DOCUMENTATION.md](API_DOCUMENTATION.md)**.
 
-## Validation and Error Handling
+### HTTP Response Status Codes
 
-- Customer name validation.
-- Positive seat count validation.
-- Show time format validation (`HH:mm`).
-- Automatic booking amount calculation.
-- Appropriate HTTP status codes.
-- Centralized exception handling.
-
-| HTTP Status | Description |
+| Status Code | Description |
 |---|---|
 | 200 | Successful request |
 | 201 | Resource successfully created |
@@ -243,45 +282,35 @@ For complete endpoint details, request formats, response examples, and error cod
 | 400 | Invalid request or validation failure |
 | 404 | Requested resource not found |
 
-## Future Enhancements
-
-- Online payment integration.
-- User authentication and authorization.
-- Email booking confirmation.
-- Admin dashboard.
-
-
 ---
 
-## Project Screenshots
+## 📸 Project Screenshots
 
 ### Booking Process
 
+### Application Screenshots
+
 #### 1. Booking Home Screen
 
-![Booking Home Screen](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Home.png)
+![Booking Home Screen](https://github.com/user-attachments/assets/cc5c09e9-9dcb-4d29-adc4-6ec839216e92)
 
-#### 2. Details Form
-
-![Details Form](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Detailsform.png)
-
-#### 3. Seat Selection
+#### 2. Seat Selection
 
 ![Seat Selection](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Seatselection.png)
 
-#### 4. Ticket Generation
+#### 3. Ticket Generation
 
 ![Ticket Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Ticketgenration.png)
 
-#### 5. Booking History
+#### 4. Booking History
 
 ![Booking History](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookinghistory.png)
 
-#### 6. Booking Edit / Update
+#### 5. Booking Edit / Update
 
-![Booking Edit](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingedit.png)
+![Booking Edit](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/Bookingsedit.png)
 
-#### 7. Report Generation
+#### 6. Report Generation
 
 ![Report Generation](https://raw.githubusercontent.com/ASHIK-k123/Theater_booking_system/main/ReportGeneration.png)
 
@@ -309,40 +338,58 @@ For complete endpoint details, request formats, response examples, and error cod
 
 ---
 
-## API Endpoint Screenshots
+## 📡 API Endpoint Screenshots
 
 ### Endpoint 1
+
 ![Endpoint 1](Endpoint1.png)
 
 ### Endpoint 2
+
 ![Endpoint 2](Endpoint2.png)
 
 ### Endpoint 3
+
 ![Endpoint 3](Endpoint3.png)
 
 ### Endpoint 4
+
 ![Endpoint 4](Endpoint4.png)
 
 ### Endpoint 5
+
 ![Endpoint 5](Endpoint5.png)
 
 ### Endpoint 6
+
 ![Endpoint 6](Endpoint6.png)
 
 ### Endpoint 7
+
 ![Endpoint 7](Endpoint7.png)
 
 ### Endpoint 8
+
 ![Endpoint 8](Endpoint8.png)
 
+---
 
-## Developer
+## 🔮 Future Enhancements
+
+- Online payment integration.
+- User authentication and authorization.
+- Email booking confirmation.
+- Dedicated administrator dashboard.
+
+---
+
+## 👨‍💻 Developer
 
 **Ashik**
 
-Engineering Student
-
+Engineering Student  
 Alva's Institute of Engineering and Technology
 
+---
 
-If you like this project, consider giving it a star on GitHub!
+⭐ If you like this project, consider giving the repository a star on GitHub!
