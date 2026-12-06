@@ -1441,9 +1441,13 @@ const filteredBookings = state.bookings.filter(booking => {
 
                 <div class="booking-actions">
 
-                    <button class="edit-btn" type="button">Edit</button>
+                    <button class="edit-btn" type="button" title="Edit booking" aria-label="Edit booking">
+    <i class="bi bi-pencil-square"></i>
+</button>
 
-                    <button class="delete-btn" type="button">Cancel</button>
+<button class="delete-btn" type="button" title="Delete booking" aria-label="Delete booking">
+    <i class="bi bi-trash3-fill"></i>
+</button>
 
                 </div>
 
