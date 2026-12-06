@@ -5610,3 +5610,35 @@ footer {
     color: #88849a;
     margin: 0;
 }
+.edit-btn,
+.delete-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-btn {
+    color: #2196f3;
+}
+
+.edit-btn:hover {
+    background: #e3f2fd;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    color: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #fee2e2;
+    transform: translateY(-2px);
+}
