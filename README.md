@@ -290,7 +290,9 @@ For complete endpoint details, request formats, response examples, and error cod
 
 #### 1. Booking Home Screen
 
-![Booking Home Screen](https://github.com/user-attachments/assets/cc5c09e9-9dcb-4d29-adc4-6ec839216e92)
+#### 1. Booking Home Screen
+
+<img src="https://github.com/user-attachments/assets/cc5c09e9-9dcb-4d29-adc4-6ec839216e92" alt="Booking Home Screen" width="100%">
 
 #### 2. Seat Selection
 
