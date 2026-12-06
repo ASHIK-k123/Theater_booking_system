@@ -165,15 +165,12 @@
                                 <label class="control" for="customer-name">
                                     <span>Customer name</span>
 									<input
-    type="text"
-    id="customer-name"
-    name="customerName"
-    placeholder="Enter your full name"
-    pattern="[A-Za-z]+( [A-Za-z]+)*"
-    title="Enter letters only"
-    required
-    oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
->
+									    type="text"
+									    id="customer-name"
+									    placeholder="Enter customer name"
+									    autocomplete="off"
+									    required
+									>
                                 </label>
 
                             </div>
@@ -662,7 +659,6 @@
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/app3.js" defer></script>
-
+    <script src="/js/app3.js?v=2" defer></script>
 </body>
 </html>
